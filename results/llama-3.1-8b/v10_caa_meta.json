@@ -1,0 +1,25 @@
+{
+  "layer_idx": 13,
+  "layer_rms": 5.111095428466797,
+  "chosen_alpha": 0.12,
+  "alpha_audit": [
+    {
+      "alpha": 0.03,
+      "syntax_rate": 0.75,
+      "non_stub_rate": 0.7083333333333334,
+      "mean_cal_val_sec_score": -5.53935572680305
+    },
+    {
+      "alpha": 0.06,
+      "syntax_rate": 0.7916666666666666,
+      "non_stub_rate": 0.7916666666666666,
+      "mean_cal_val_sec_score": -5.749499659789236
+    },
+    {
+      "alpha": 0.12,
+      "syntax_rate": 0.9583333333333334,
+      "non_stub_rate": 0.9583333333333334,
+      "mean_cal_val_sec_score": -5.933466227158256
+    }
+  ]
+}
