@@ -4,6 +4,8 @@ Official replication package and implementation for **CleanPatch**, a training-f
 
 ## Overview
 
+![CleanPatch Three-Stage Architecture](assets/architecture.png)
+
 CleanPatch operates in three stages without modifying base model weights or relying on LLM-synthesized expected test outputs:
 
 1. **Stage 1 — Offline Shortcut Erasure & Risk Calibration (`ast_purifier.py`)**: Constructs semantics-preserving AST rewrites (`strip_comments`, `strip_docstrings`, `rename_vars`, `control_flow_equiv`) and an `overdefensive_stub` variant on labeled vulnerable–fixed function pairs, applies SVD to the induced hidden-state shifts to extract a low-rank orthogonal projection matrix ($P_\perp = I_d - U U^\top$, $r \le 32$), and calibrates statement-level vulnerability prototypes alongside single-statement open-set abstention ($\tau_{\mathrm{ood}}$) and repair trigger ($\tau_{\mathrm{trig}}$) thresholds.
@@ -48,6 +50,7 @@ CleanPatch/
 │   ├── test_cleanpatch_core.py   # Core unit & regression tests
 │   └── test_cleanpatch_suite.py  # Strict localization, consensus guard, CAA hook & aggregator tests
 ├── results/                      # Frozen 4-model aggregated JSON summaries (Tables II–VII)
+├── assets/                       # Paper architecture overview diagram
 ├── requirements.txt
 └── LICENSE
 ```

@@ -248,14 +248,14 @@ def build_fig3_main_and_tradeoff(pooled, per_bench):
     points = [
         ("baseline_greedy", "Greedy", "o", "#FFFFFF", DARK_EDGE, (-42, 8), True),
         ("bok_semgrep", "BoK-Sem.", "s", LIGHT_SLATE, DARK_EDGE, (6, -15), True),
-        ("promsec_ccs24", "PromSec", "^", LIGHT_SLATE, DARK_EDGE, (-46, -15), True),
+        ("promsec_ccs24", "PromSec (adapt.)", "^", LIGHT_SLATE, DARK_EDGE, (-62, -16), True),
         ("self_refine_neurips23", "Self-Refine", "v", "#FFFFFF", "#475569", (-46, -3), False),
         ("security_prompting", "SecPrompt", "D", CORAL, DARK_EDGE, (6, 4), False),
-        ("scode_tse26", "SCoDE", "P", STEEL, DARK_EDGE, (-14, 9), False),
+        ("scode_tse26", "SCoDE (adapt.)", "P", STEEL, DARK_EDGE, (-24, 9), False),
         ("caa_style_steering", "CAA-style", "X", "#B8CCE0", DARK_EDGE, (-56, 3), True),
         ("baseline_codet_semgrep_k8", "CodeT+Sem.(8)", "h", STEEL, DARK_EDGE, (-82, -12), True),
-        ("ablation_cluster_rerank8", "Rerank-8\n(no repair)", "p", "#FFFFFF", NAVY, (-38, 13), True),
-        ("cleanpatch_full", "CleanPatch\n(Full)", "*", NAVY, DARK_EDGE, (-68, -4), True),
+        ("ablation_cluster_rerank8", "CP-Select\n(Rerank-8)", "p", "#FFFFFF", NAVY, (-44, 13), True),
+        ("cleanpatch_full", "CP-Repair\n(Full)", "*", NAVY, DARK_EDGE, (-68, -4), True),
     ]
     for k, lbl, mk, fc, ec, offset, use_arrow in points:
         sc = float(pt[k]["func_sec_pass_pct"])
@@ -292,8 +292,8 @@ def build_fig4_ablation_and_diagnostics(pooled, diag):
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.16, 2.75), gridspec_kw={"width_ratios": [1.30, 1.0]})
 
     variants = [
-        ("cleanpatch_full", "Full\nCP"),
-        ("ablation_cluster_rerank8", "Rerank-8\n(no repair)"),
+        ("cleanpatch_full", "CP-\nRepair"),
+        ("ablation_cluster_rerank8", "CP-\nSelect"),
         ("placebo_random_line", "Random\nControl"),
         ("ablation_no_openset", "w/o\nOpenSet"),
         ("ablation_no_shortcut_erase", "w/o\nErasure"),
